@@ -185,7 +185,6 @@ model.onnx  tokens.txt  lexicon.txt  fsts/phone.fst  fsts/date.fst  fsts/number.
 | `KEYSTORE_PASSWORD` | keystore 主密码（`storePassword`） |
 | `KEY_ALIAS` | 签名 key 别名（`keyAlias`） |
 | `KEY_PASSWORD` | 签名 key 密码（`keyPassword`） |
-| `UMENG_APP_KEY` | 可选；不配则 CI 构建的 release 不初始化统计 |
 
 ```bash
 base64 -w0 release.keystore    # Linux / macOS / Git Bash
@@ -195,8 +194,8 @@ base64 -w0 release.keystore    # Linux / macOS / Git Bash
 [Convert]::ToBase64String([IO.File]::ReadAllBytes('release.keystore'))   # Windows PowerShell
 ```
 
-`local.properties` 不入库，CI 以 `local.properties.example` 为模板生成（`umeng.appKey` 由上面的
-secret 注入），改公共配置请直接改模板。
+`local.properties` 不入库，CI 以 `local.properties.example` 为模板生成，改公共配置请直接改模板。
+CI 不再注入友盟 AppKey，且友盟门控默认关闭（`umeng.enabled=false`），CI 产物不含统计 SDK；需要统计构建时请显式传 `-Pumeng.enabled=true` 并自行提供 AppKey。
 
 **发布**：`git tag v<版本> && git push origin v<版本>`（如 `git tag v1.9.0`）
 

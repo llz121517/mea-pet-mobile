@@ -249,9 +249,10 @@ repository and is fetched at build time.
   About → 隐私与数据). The AppKey is injected via `local.properties`
   (`umeng.appKey`), not hard-coded; forks should supply their own key or
   remove the dependency.
-- **Distribution in the APK:** with `umeng.enabled=true` (default) both
-  AARs are bundled into the APK (classes plus `lib/<abi>/libumeng-spy.so`);
-  with `-Pumeng.enabled=false` they become `compileOnly` and are absent.
+- **Distribution in the APK:** with `umeng.enabled=false` (default) both
+  AARs become `compileOnly` and are absent from the APK; with
+  `-Pumeng.enabled=true` they are bundled into the APK (classes plus
+  `lib/<abi>/libumeng-spy.so`).
 - **License metadata discrepancy (handled 2026-11-24):** the Maven POMs
   of both artifacts declare "Apache License 2.0", pointing at a **demo
   repository** of Umeng's own SDK integration samples — not at the SDK
@@ -265,10 +266,10 @@ repository and is fetched at build time.
   *Why no further action is possible:* only Umeng can correct its own
   POM metadata; there is no authoritative open-source licence to point at.
   The practical risk is bounded because the SDK is (a) consent-gated at
-  runtime, (b) removable from the build (`-Pumeng.enabled=false`), and
+  runtime, (b) excluded from the build by default (`umeng.enabled=false`), and
   (c) not modified or redistributed as source by this project.
-  **For a strictly permissive-only distribution, build with
-  `-Pumeng.enabled=false`.**
+  **The default build already excludes the SDK; for a strictly
+  permissive-only distribution, do not pass `-Pumeng.enabled=true`.**
 
 ---
 

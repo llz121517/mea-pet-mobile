@@ -91,7 +91,6 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          UMENG_APP_KEY: ${{ secrets.UMENG_APP_KEY }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$*"; exit 1; }
@@ -111,18 +110,9 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$ks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
 
-          # local.properties 不入库：CI 以 local.properties.example 为模板生成，
-          # 友盟 AppKey 由 secret 注入；缺省时留空（统计 SDK 不初始化，其余功能正常）。
+          # local.properties 不入库：CI 以 local.properties.example 为模板生成。
+          # CI 不再注入友盟 AppKey；友盟门控默认关闭（umeng.enabled=false），构建不含统计 SDK。
           cp local.properties.example local.properties
-          if [ -z "${UMENG_APP_KEY:-}" ]; then
-            echo "::warning::未配置 secrets.UMENG_APP_KEY，本次 release 构建不含统计上报"
-          fi
-          awk -v appkey="${UMENG_APP_KEY:-}" '
-            /^umeng\.appKey=/ { print "umeng.appKey=" appkey; found = 1; next }
-            { print }
-            END { if (!found) print "umeng.appKey=" appkey }
-          ' local.properties > local.properties.new
-          mv local.properties.new local.properties
 
       - name: 构建并签名（v7a / v8a / both）
         run: |
