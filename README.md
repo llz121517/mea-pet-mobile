@@ -6,6 +6,8 @@ Android 上的 Live2D AI 桌宠
 
 Wish Coding 项目
 
+推荐使用功能更加丰富的[社区版本](https://gitee.com/flexiatom/mea-pet-mobile-fork-fo-pr)，支持单向数据导入。
+
 ---
 
 ## 功能
