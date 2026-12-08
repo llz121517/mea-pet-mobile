@@ -12,8 +12,8 @@ umeng.appKey=你的友盟AndroidAppKey
 umeng.channel=GitHub
 # 友盟统计 SDK 门控（true/false）：false 时不打包 SDK（无统计构建），
 # 统计接入代码、首启隐私弹窗与关于页授权管理全部失效。
-# 也可用命令行临时覆盖：./gradlew assembleDebug -Pumeng.enabled=false
-umeng.enabled=true
+# 默认关闭；需要统计构建时改为 true，或命令行临时覆盖：./gradlew assembleDebug -Pumeng.enabled=true
+umeng.enabled=false
 
 # ── 应用独特性标识信息（开源分叉时替换为自己的） ──
 # 以下项均可选；留空或缺失时运行时回退到 MeaPet 原作者的默认值。

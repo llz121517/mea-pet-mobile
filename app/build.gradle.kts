@@ -20,10 +20,10 @@ val umengAppKey: String = localProperties.getProperty("umeng.appKey", "") ?: ""
 val umengChannel: String = localProperties.getProperty("umeng.channel", "GitHub") ?: "GitHub"
 // 友盟统计 SDK 门控：false 时 SDK 不打包进 APK（依赖退化为 compileOnly），
 // 统计接入代码、首启隐私弹窗与关于页授权管理经 BuildConfig.UMENG_ENABLED 全部失效。
-// 优先级：gradle -Pumeng.enabled > local.properties umeng.enabled > 默认 true。
-// 命令行切换（CI/无统计构建）：./gradlew assembleDebug -Pumeng.enabled=false
+// 优先级：gradle -Pumeng.enabled > local.properties umeng.enabled > 默认 false（默认不含统计 SDK）。
+// 命令行开启统计构建：./gradlew assembleRelease -Pumeng.enabled=true
 val umengEnabled: Boolean =
-    (project.findProperty("umeng.enabled") ?: localProperties.getProperty("umeng.enabled", "true")) == "true"
+    (project.findProperty("umeng.enabled") ?: localProperties.getProperty("umeng.enabled", "false")) == "true"
 // 开发者标识 / 仓库地址 / 交流群链接 / 友盟隐私政策链接（开源分叉时按需替换）
 val devName: String = localProperties.getProperty("app.devName", "") ?: ""
 val gitRepoUrl: String = localProperties.getProperty("app.gitRepoUrl", "") ?: ""
